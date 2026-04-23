@@ -1,0 +1,454 @@
+{
+    "_version": "1.26.0",
+    "sap.app": {
+        "id": "com.ibs.rgpnrgpapproval",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:basic",
+            "version": "1.8.4",
+            "toolsId": "61018fda-affb-4752-b6a4-900f1079b9b0"
+        },
+        "dataSources": {
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.82.2",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.f": {},
+                "sap.suite.ui.generic.template": {},
+                "sap.ui.comp": {},
+                "sap.ui.generic.app": {},
+                "sap.ui.table": {},
+                "sap.ushell": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.ibs.rgpnrgpapproval.i18n.i18n"
+                }
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "com.ibs.rgpnrgpapproval.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "RouteMyTaskUI",
+                    "pattern": ":?query:",
+                    "target": [
+                        "TargetMyTaskUI"
+                    ]
+                }
+            ],
+            "targets": {
+                "TargetMyTaskUI": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "MyTaskUI",
+                    "viewName": "MyTaskUI"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "com.ibs.rgpnrgpapproval.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "App"
+        }
+    },
+    "sap.cloud": {
+        "public": true,
+        "service": "rgp_nrgp_process"
+    },
+    "sap.bpa.task": {
+        "_version": "1.1.0",
+        "outcomes": [
+            {
+                "id": "approve",
+                "label": "Approve",
+                "type": "positive"
+            },
+            {
+                "id": "reject",
+                "label": "Reject",
+                "type": "negative"
+            },
+            {
+                "id": "rework",
+                "label": "rework",
+                "type": "neutral"
+            }
+        ],
+        "inputs": {
+            "$schema": "http://json-schema.org/draft-07/schema",
+            "title": "input",
+            "type": "object",
+            "required": [],
+            "properties": {
+                "work_order_details": {
+                    "title": "work_order_details",
+                    "description": "",
+                    "type": "object",
+                    "properties": {
+                        "RGP_order_no": {
+                            "type": "string",
+                            "label": "RGP Order Number"
+                        },
+                        "description": {
+                            "type": "string",
+                            "label": "Description"
+                        },
+                        "plant": {
+                            "type": "string",
+                            "label": "Plant"
+                        },
+                        "plant_text": {
+                            "type": "string",
+                            "label": "Plant Text"
+                        },
+                        "service_location": {
+                            "type": "string",
+                            "label": "Service Location"
+                        },
+                        "service_location_text": {
+                            "type": "string",
+                            "label": "Service Location Text"
+                        },
+                        "order_type": {
+                            "type": "string",
+                            "label": "Order Type"
+                        },
+                        "order_type_text": {
+                            "type": "string",
+                            "label": "Order Type Text"
+                        },
+                        "vendor": {
+                            "type": "string",
+                            "label": "Vendor"
+                        },
+                        "vendor_text": {
+                            "type": "string",
+                            "label": "Vendor Text"
+                        },
+                        "tentative_cost": {
+                            "type": "string",
+                            "label": "Tentative Cost"
+                        },
+                        "assignment_description": {
+                            "type": "string",
+                            "label": "Assignment Description"
+                        },
+                        "quantity": {
+                            "type": "string",
+                            "label": "Quantity"
+                        },
+                        "probable_date": {
+                            "type": "string",
+                            "label": "Probable Date"
+                        },
+                        "DC_no": {
+                            "type": "string",
+                            "label": "DC Number"
+                        },
+                        "vehicle_no": {
+                            "type": "string",
+                            "label": "Vehicle Number"
+                        },
+                        "gate_entry_no": {
+                            "type": "string",
+                            "label": "Gate Entry Number"
+                        },
+                        "gate_entry_date": {
+                            "type": "string",
+                            "label": "Gate Entry Date"
+                        },
+                        "date_of_receipt": {
+                            "type": "string",
+                            "label": "Date of Receipt"
+                        },
+                        "gr_quantity": {
+                            "type": "string",
+                            "label": "GR Quantity"
+                        },
+                        "remaining_quantity": {
+                            "type": "string",
+                            "label": "Remaining Quantity"
+                        },
+                        "vendor_address_no": {
+                            "type": "string",
+                            "label": "Vendor Address Number"
+                        },
+                        "DC_created_by": {
+                            "type": "string",
+                            "label": "DC Created By"
+                        },
+                        "RGP_creation_date": {
+                            "type": "string",
+                            "label": "RGP Creation Date"
+                        },
+                        "RGP_created_by": {
+                            "type": "string",
+                            "label": "RGP Created By"
+                        },
+                        "RGP_approve_date": {
+                            "type": "string",
+                            "label": "RGP Approve Date"
+                        },
+                        "RGP_approver": {
+                            "type": "string",
+                            "label": "RGP Approver"
+                        },
+                        "DC_creation_date": {
+                            "type": "string",
+                            "label": "DC Creation Date"
+                        },
+                        "purchasing_group": {
+                            "type": "string",
+                            "label": "Purchasing Group"
+                        },
+                        "purchasing_group_text": {
+                            "type": "string",
+                            "label": "Purchasing Group Text"
+                        },
+                        "approver_comment": {
+                            "type": "string",
+                            "label": "Approver Comment"
+                        }
+                    }
+                },
+                "equipment_details": {
+                    "title": "equipment_details",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "title": "equipment_details",
+                        "properties": {
+                            "equipment_no": {
+                                "type": "string",
+                                "label": "Equipment Number"
+                            },
+                            "equipment_desc": {
+                                "type": "string",
+                                "label": "Equipment Description"
+                            },
+                            "equipment_quantity": {
+                                "type": "string",
+                                "label": "Equipment Quantity"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "outputs": {
+            "$schema": "http://json-schema.org/draft-07/schema",
+            "title": "output",
+            "type": "object",
+            "required": [],
+            "properties": {
+                "work_order_details": {
+                    "title": "work_order_details",
+                    "description": "",
+                    "type": "object",
+                    "properties": {
+                        "RGP_order_no": {
+                            "type": "string",
+                            "label": "RGP Order Number"
+                        },
+                        "description": {
+                            "type": "string",
+                            "label": "Description"
+                        },
+                        "plant": {
+                            "type": "string",
+                            "label": "Plant"
+                        },
+                        "plant_text": {
+                            "type": "string",
+                            "label": "Plant Text"
+                        },
+                        "service_location": {
+                            "type": "string",
+                            "label": "Service Location"
+                        },
+                        "service_location_text": {
+                            "type": "string",
+                            "label": "Service Location Text"
+                        },
+                        "order_type": {
+                            "type": "string",
+                            "label": "Order Type"
+                        },
+                        "order_type_text": {
+                            "type": "string",
+                            "label": "Order Type Text"
+                        },
+                        "vendor": {
+                            "type": "string",
+                            "label": "Vendor"
+                        },
+                        "vendor_text": {
+                            "type": "string",
+                            "label": "Vendor Text"
+                        },
+                        "tentative_cost": {
+                            "type": "string",
+                            "label": "Tentative Cost"
+                        },
+                        "assignment_description": {
+                            "type": "string",
+                            "label": "Assignment Description"
+                        },
+                        "quantity": {
+                            "type": "string",
+                            "label": "Quantity"
+                        },
+                        "probable_date": {
+                            "type": "string",
+                            "label": "Probable Date"
+                        },
+                        "DC_no": {
+                            "type": "string",
+                            "label": "DC Number"
+                        },
+                        "vehicle_no": {
+                            "type": "string",
+                            "label": "Vehicle Number"
+                        },
+                        "gate_entry_no": {
+                            "type": "string",
+                            "label": "Gate Entry Number"
+                        },
+                        "gate_entry_date": {
+                            "type": "string",
+                            "label": "Gate Entry Date"
+                        },
+                        "date_of_receipt": {
+                            "type": "string",
+                            "label": "Date of Receipt"
+                        },
+                        "gr_quantity": {
+                            "type": "string",
+                            "label": "GR Quantity"
+                        },
+                        "remaining_quantity": {
+                            "type": "string",
+                            "label": "Remaining Quantity"
+                        },
+                        "vendor_address_no": {
+                            "type": "string",
+                            "label": "Vendor Address Number"
+                        },
+                        "DC_created_by": {
+                            "type": "string",
+                            "label": "DC Created By"
+                        },
+                        "RGP_creation_date": {
+                            "type": "string",
+                            "label": "RGP Creation Date"
+                        },
+                        "RGP_created_by": {
+                            "type": "string",
+                            "label": "RGP Created By"
+                        },
+                        "RGP_approve_date": {
+                            "type": "string",
+                            "label": "RGP Approve Date"
+                        },
+                        "RGP_approver": {
+                            "type": "string",
+                            "label": "RGP Approver"
+                        },
+                        "DC_creation_date": {
+                            "type": "string",
+                            "label": "DC Creation Date"
+                        },
+                        "purchasing_group": {
+                            "type": "string",
+                            "label": "Purchasing Group"
+                        },
+                        "purchasing_group_text": {
+                            "type": "string",
+                            "label": "Purchasing Group Text"
+                        },
+                        "approver_comment": {
+                            "type": "string",
+                            "label": "Approver Comment"
+                        }
+                    }
+                },
+                "equipment_details": {
+                    "title": "equipment_details",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "title": "equipment_details",
+                        "properties": {
+                            "equipment_no": {
+                                "type": "string",
+                                "label": "Equipment Number"
+                            },
+                            "equipment_desc": {
+                                "type": "string",
+                                "label": "Equipment Description"
+                            },
+                            "equipment_quantity": {
+                                "type": "string",
+                                "label": "Equipment Quantity"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "category": "approval"
+    }
+}

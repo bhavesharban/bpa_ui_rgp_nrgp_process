@@ -1,0 +1,12 @@
+{
+    "orderTypeDetails": [
+        {
+            "orderTypeCode": "A1",
+            "orderTypeText": "RETURNABLE"
+        },
+        {
+            "orderTypeCode": "A2",
+            "orderTypeText": "NON-RETURNABLE"
+        }
+    ]
+}

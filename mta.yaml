@@ -1,0 +1,149 @@
+_schema-version: "3.2"
+ID: rgp_nrgp_process_mta
+version: 0.0.1
+modules:
+- name: rgp_nrgp_process_mta-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: rgp_nrgp_process_mta-destination-service
+    parameters:
+      content-target: true
+  - name: rgp_nrgp_process_mta_html_repo_host
+    parameters:
+      service-key:
+        name: rgp_nrgp_process_mta_html_repo_host-key
+  - name: uaa_rgp_nrgp_process_mta
+    parameters:
+      service-key:
+        name: uaa_rgp_nrgp_process_mta-key
+  parameters:
+    content:
+      subaccount:
+        destinations:
+        - Name: rgp_nrgp_process_rgp_nrgp_process_mta_html_repo_host
+          ServiceInstanceName: rgp_nrgp_process_mta-html5-app-host-service
+          ServiceKeyName: rgp_nrgp_process_mta_html_repo_host-key
+          sap.cloud.service: rgp_nrgp_process
+        - Authentication: OAuth2UserTokenExchange
+          Name: rgp_nrgp_process_uaa_rgp_nrgp_process_mta
+          ServiceInstanceName: rgp_nrgp_process_mta-xsuaa-service
+          ServiceKeyName: uaa_rgp_nrgp_process_mta-key
+          sap.cloud.service: rgp_nrgp_process
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: rgp_nrgp_process_mta-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: rgp_nrgp_process_mta_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - comibsrgpnrgpinitiator.zip
+      name: comibsrgpnrgpinitiator
+      target-path: resources/
+    - artifacts:
+      - comibsrgpnrgpapproval.zip
+      name: comibsrgpnrgpapproval
+      target-path: resources/
+    - artifacts:
+      - comibsrgpnrgprework.zip
+      name: comibsrgpnrgprework
+      target-path: resources/
+    - artifacts:
+      - comibsrgpnrgpdispatch.zip
+      name: comibsrgpnrgpdispatch
+      target-path: resources/
+    - artifacts:
+      - comibsrgpnrgpreceiptstage.zip
+      name: comibsrgpnrgpreceiptstage
+      target-path: resources/
+- name: comibsrgpnrgpinitiator
+  type: html5
+  path: rgp_nrgp_initiator
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: comibsrgpnrgpapproval
+  type: html5
+  path: rgp_nrgp_approval
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: comibsrgpnrgprework
+  type: html5
+  path: rgp_nrgp_rework
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: comibsrgpnrgpdispatch
+  type: html5
+  path: rgp_nrgp_dispatch
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: comibsrgpnrgpreceiptstage
+  type: html5
+  path: rgp_nrgp_receipt_stage
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: rgp_nrgp_process_mta-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: rgp_nrgp_process_mta-destination-service
+    service-plan: lite
+- name: rgp_nrgp_process_mta_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: rgp_nrgp_process_mta-html5-app-host-service
+    service-plan: app-host
+- name: uaa_rgp_nrgp_process_mta
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: rgp_nrgp_process_mta-xsuaa-service
+    service-plan: application
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true

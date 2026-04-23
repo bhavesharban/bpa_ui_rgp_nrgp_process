@@ -1,0 +1,68 @@
+{
+    "orderTypeDetails": [
+        {
+            "orderTypeCode": "A1",
+            "orderTypeText": "RETURNABLE"
+        },
+        {
+            "orderTypeCode": "A2",
+            "orderTypeText": "NON-RETURNABLE"
+        }
+    ],
+    "plantDetails": [
+        {
+            "plant_name": "Aarti Pharmalabs",
+            "plantCode": "API1"
+        },
+        {
+            "plant_name": "AARTI PHARMA",
+            "plantCode": "PLANT1"
+        },
+        {
+            "plant_name": "KHALAPUR PLANT",
+            "plantCode": "PLANT2"
+        }
+    ],
+    "purchasingGroupDetails": [
+        {
+            "purchaseGroup": "PG1",
+            "purchaseGroup_desc": "Purchasing Group 1"
+        },
+        {
+            "purchaseGroup": "PGRP3",
+            "purchaseGroup_desc": "XYZ Group 1"
+        },
+        {
+            "purchaseGroup": "PGRP2",
+            "purchaseGroup_desc": "ABC Group"
+        }
+    ],
+    "locationDetails": [
+        {
+            "location": "LOC001",
+            "location_text": "Mumbai"
+        },
+        {
+            "location": "LOC002",
+            "location_text": "Gujarat"
+        },
+        {
+            "location": "LOC003",
+            "location_text": "Pune"
+        }
+    ],
+    "vendorDetails": [
+        {
+            "vendor": "VEND1001",
+            "vendor_text": "Intellect"
+        },
+        {
+            "vendor": "VEND1002",
+            "vendor_text": "MAS"
+        },
+        {
+            "vendor": "VEND1003",
+            "vendor_text": "Nihilent"
+        }
+    ]
+}

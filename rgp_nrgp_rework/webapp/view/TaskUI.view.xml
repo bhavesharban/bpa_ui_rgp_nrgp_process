@@ -1,0 +1,355 @@
+<mvc:View
+    controllerName="com.ibs.rgpnrgprework.controller.TaskUI"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    class="sapUiSizeCompact"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+        class=" SapUiSizeCompact"
+        showFooter="true"
+        enableScrolling="true"
+    >
+        <content>
+            <!-- <RadioButtonGroup
+                        id="radioButtonGroup"
+                        columns="2"
+                        class="sapUiResponsiveContentPadding sapUiSmallMargin"
+                        select="onRadioButtonSelect"
+                    >
+                        <buttons>
+                            <RadioButton
+                                id="radioOption1"
+                                text="CREATE REQUEST"
+                            />
+                            <RadioButton
+                                id="radioOption2"
+                                text="UPDATE REQUEST"
+                            />
+                        </buttons>
+                    </RadioButtonGroup> -->
+            <form:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanL="4"
+                labelSpanM="3"
+                columnsL="2"
+                columnsM="2"
+                class="sapUiResponsiveContentPadding "
+            >
+                <Title
+                    text="Work Order"
+                    level="H3"
+                />
+                <Label
+                    text="RGP Order No"
+                    visible="true"
+                />
+                <Input
+                    id="orderNo"
+                    editable="{oPropertyModel>/OrderInEdit}"
+                    textFormatMode="KeyValue"
+                    placeholder="Select RGP Order No"
+                    showSuggestion="true"
+                    showValueHelp="true"
+                    value="{context>/work_order_details/RGP_order_no}"
+                    visible="true"
+                    
+                    valueHelpOnly="true"
+                    valueHelpRequest="openOrderNoFragment"
+                />
+                <Label
+                    text="Description"
+                    visible="true"
+                />
+                <Input
+                value="{context>/work_order_details/description}"
+                    id="description"
+                    placeholder="Enter Description"
+                    editable="{oPropertyModel>/EditableAllFields}"
+                />
+            </form:SimpleForm>
+
+            <IconTabBar
+                id="iconTabBar"
+                class="sapUiResponsiveContentPadding"
+                visible="true"
+                select="onSelect"
+                headerMode="Inline"
+            >
+                <items>
+                    <!-- Assignment Tab -->
+                    <IconTabFilter
+                        key="assignment"
+                        text="Assignment"
+                        icon="sap-icon://activity-assigned-to-goal">
+
+                        <form:SimpleForm
+                            editable="true"
+                            layout="ColumnLayout"
+                            columnsM="2"
+                            columnsL="2"
+                            columnsXL="3"
+                            class="sapUiResponsiveContentPadding" >
+                       
+                            <Label text="Plant" />
+                            <!-- <Input value="{context>/work_order_details/plant}"></Input> -->
+                            <ComboBox
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                showSecondaryValues="true"
+                                required="true"
+                                id="plant"
+                                change="onPlantchange"
+                                tooltip="Select or enter Plant"
+                                placeholder="Select or enter Plant"
+                                items="{path:'PlantModel>/results'}"
+                                selectedKey="{context>/work_order_details/plant}"
+                                
+                            >
+                                <core:ListItem
+                                    key="{PlantModel>Plant}"
+                                    text="{PlantModel>Plant}"
+                                    additionalText="{PlantModel>PlantName}"
+                                />
+                            </ComboBox>
+                            <Text id="plantText" text="{context>/work_order_details/plant_text}"/>
+                            
+                            <Label text="Purchasing Group" />
+                            <ComboBox
+                                showSecondaryValues="true"
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                required="true"
+                                id="purchasingGroup"
+                                change="onPurchasingGroup"
+                                tooltip="Select or enter Purchasing Group"
+                                placeholder="Select or enter Purchasing Group"
+                                items="{path:'PurchasingGroupModel>/results'}"
+                                selectedKey="{context>/work_order_details/purchasing_group}"
+                            >
+                                <core:ListItem
+                                    key="{PurchasingGroupModel>PurchasingGroup}"
+                                    text="{PurchasingGroupModel>PurchasingGroup}"
+                                    additionalText="{PurchasingGroupModel>PurchasingGroupName}"
+                                />
+                            </ComboBox>
+                            <Text id="purchasingGroupText" text="{context>/work_order_details/purchasing_group_text}"/>
+                            <Label text="Location" />
+                            <ComboBox
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                required="true"
+                                showSecondaryValues="true"
+                                id="location"
+                                change="onLocationChange"
+                                tooltip="Select or enter Location"
+                                placeholder="Select or enter Location"
+                                items="{ServiceLocationModel>/results}"
+                                selectedKey="{context>/work_order_details/service_location}"
+                            >
+                                <core:ListItem
+                                    key="{ServiceLocationModel>Plant}"
+                                    text="{ServiceLocationModel>Plant}"
+                                    additionalText="{ServiceLocationModel>ServiceLocation}"
+                                />
+                            </ComboBox>
+                            <Text id="locationText" text="{context>/work_order_details/service_location_text}"/>
+
+                            <Label text="Order Type" />
+                            <ComboBox
+                                showSecondaryValues="true"
+                                required="true"
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                id="orderType"
+                                change="onOrderTypeChange"
+                                tooltip="Select Order Type"
+                                selectedKey="{context>/work_order_details/order_type}"
+                                placeholder="Select Order Type"
+                                items="{GatePassModel>/orderTypeDetails}"   
+                            >
+                             <core:ListItem
+                                    key="{GatePassModel>orderTypeCode}"
+                                    text="{GatePassModel>orderTypeCode}"
+                                    additionalText="{GatePassModel>orderTypeText}"
+                                />
+                            </ComboBox>
+                            <Text id="orderTypeText" text="{context>/work_order_details/order_type_text}"/>
+
+                            <Label text="Vendor" />
+                            <!-- <ComboBox
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                required="true"
+                                showSecondaryValues="true"
+                                id="vendor"
+                                change="onVendorChange"
+                                tooltip="Select or enter vendor"
+                                placeholder="Select or enter vendor"
+                                items="{VendorModel>/results}"
+                                selectedKey="{context>/work_order_details/vendor}"
+                            >
+                               <core:ListItem
+                                    key="{VendorModel>Supplier}"
+                                    text="{VendorModel>Supplier}"
+                                    additionalText="{VendorModel>BPSupplierName}"
+                                />
+                            </ComboBox> -->
+                             <Input
+                                id="vendor"
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                textFormatMode="KeyValue"
+                                placeholder="Select Vendor Code"
+                                showSuggestion="true"
+                                showValueHelp="true"
+                                value="{context>/work_order_details/vendor}"
+                                visible="true"
+                                
+                                valueHelpOnly="true"
+                                valueHelpRequest="openVendorCodeFragment"
+                            />
+                            <Text id="vendorText" text="{context>/work_order_details/vendor_text}"/>
+
+                            <Label text="Tentative Cost" />
+                            <Input
+                                placeholder="Enter Tentative Cost"
+                                value="{context>/work_order_details/tentative_cost}"
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                id="tentativeCost"
+                                width="50%"
+                                
+                            />
+                            <Label text="Description" />
+                            <Input
+                                placeholder="Enter Description"
+                                value="{context>/work_order_details/assignment_description}"
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                id="assignmentdescription"
+                                 width="50%"
+                            />
+
+                            <Label text="Quantity" />
+                            <Input
+                                placeholder="Enter Quanity"
+                                value="{context>/work_order_details/quantity}"
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                id="quantity"
+                                width="50%"
+                            />
+                            <Label
+                                text="Probable Date of Recieved"
+                                labelFor="DP2"
+                            />
+                            <DatePicker
+                                editable="{oPropertyModel>/EditableAllFields}"
+                                id="probableDate"
+                                value="{
+                                'path':'{context>/work_order_details/probable_date}',
+                                'type':'sap.ui.model.type.Date',
+                                'formatOptions': {
+                                    'pattern': 'dd/MM/yyyy'
+                                }
+                            }"
+                                placeholder=" Select Probable Date"
+                                width="50%"
+                                displayFormat="dd/MM/yyyy"
+                                change="onProbableDateChange"
+                                class="sapUiSmallMarginBottom"
+                            />
+                        </form:SimpleForm>
+                    </IconTabFilter>
+
+                    <!--Equipments Tab -->
+                    <IconTabFilter
+                        key="equipments"
+                        text="Equipments"
+                        icon="sap-icon://add-equipment"
+                    >
+                    <Table
+                                id="equipmentTable"
+                                mode="MultiSelect"
+                                items="{context>/equipment_details}"
+                                inset="false"
+                                growing="true"
+                                growingThreshold="50">
+                            <headerToolbar>
+                            <OverflowToolbar>
+                        
+                            <ToolbarSpacer ></ToolbarSpacer>
+                            <Button text="Add" type="Emphasized" icon="sap-icon://add-equipment" press="onAddEquipment" visible="{oPropertyModel>/EditableAllFields}"/>
+                            <Button icon="sap-icon://delete" type="Reject" press="onDeleteEquipment" visible="{oPropertyModel>/EditableAllFields}"/>
+                            
+                            </OverflowToolbar>
+                            </headerToolbar>
+                                <columns>
+                                    <Column>
+                                        <Text text="Equipment No"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Equipment Desc"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Quantity"/>
+                                    </Column>
+                                    <!-- <Column>
+                                        <Text text="Action"/>
+                                    </Column> -->
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text
+                                                text="{context>equipment_no}"
+                                            />
+                                            <Input
+                                                value="{context>equipment_desc}"
+                                            />
+                                            <Input
+                                                value="{context>equipment_quantity}"
+                                            />
+                                            <!-- <Button icon="sap-icon://delete" type="Reject" press="onDeleteEquipment"/> -->
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                        </Table>
+                    </IconTabFilter>
+                     <IconTabFilter
+                        key="generalData"
+                        text="General Data"
+                        icon="sap-icon://information"
+                        visible="{oPropertyModel>/VisGeneralTab}"
+                    >
+            </IconTabFilter>
+                </items>
+            </IconTabBar>
+           
+        </content>
+        <content>
+            <OverflowToolbar class="sapUiMediumMarginTop">
+                <ToolbarSpacer />
+                <!-- <Button text="Save"
+                    id="save"
+                    type="Emphasized"
+                    press="onSavePress"
+                    tooltip="Save the Details"
+                    visible="true"
+                    enabled="{oPropertyModel>/EnableSave}">
+                <layoutData>
+                    <OverflowToolbarLayoutData priority="NeverOverflow"/>
+                </layoutData>
+            </Button>
+            <Button icon="sap-icon://print"
+                    id="print"
+                    type="Attention"
+                    press="onPrintPress"
+                    tooltip="Print"
+                    visible="true"
+                    enabled="{oPropertyModel>/EnablePrint}">
+                <layoutData>
+                    <OverflowToolbarLayoutData priority="NeverOverflow"/>
+                </layoutData>
+            </Button> -->
+            </OverflowToolbar>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,8 @@
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+<SelectDialog id="selectDialogVen" title="Vendor Code" items='{VendorModel>/results}' liveChange="onValueHelpSearchVen" confirm=".onValueHelpConfirmVen" cancel=".onVenValueHelpClose" growing="true">
+<items>
+<StandardListItem id="List_Standard_ItemVen" title="{VendorModel>Supplier}" description="{VendorModel>BPSupplierName}"/>
+</items>
+</SelectDialog>
+</core:FragmentDefinition>

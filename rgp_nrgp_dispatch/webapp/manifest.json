@@ -1,0 +1,187 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.ibs.rgpnrgpdispatch",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.6",
+      "toolsId": "9813b49c-7cf6-4cbb-b70f-cdc822892df7"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "rgp_nrgp_dispatch-display": {
+          "semanticObject": "rgp_nrgp_dispatch",
+          "action": "display",
+          "title": "{{rgp_nrgp_dispatch-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
+    "dataSources": {
+      "YY1_RGPVENDOR_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_RGPVENDOR_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_RGPVENDOR_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_RGP_PLANT_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_RGP_PLANT_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_RGP_PLANT_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_RGP_PURCHASE_GROUP_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_RGP_PURCHASE_GROUP_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_RGP_PURCHASE_GROUP_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_RGP_SERVICE_LOCATION_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_RGP_SERVICE_LOCATION_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_RGP_SERVICE_LOCATION_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "zicds_BTP_9003_P01": {
+        "uri": "/sap/opu/odata4/sap/zisb_btp_9003_v4/srvd/sap/zicds_BTP_9003_P01/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/zicds_BTP_9003_P01/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.139.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ibs.rgpnrgpdispatch.i18n.i18n"
+        }
+      },
+      "YY1_RGPVENDOR_CDS": {
+        "dataSource": "YY1_RGPVENDOR_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_RGP_PLANT_CDS": {
+        "dataSource": "YY1_RGP_PLANT_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_RGP_PURCHASE_GROUP_CDS": {
+        "dataSource": "YY1_RGP_PURCHASE_GROUP_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_RGP_SERVICE_LOCATION_CDS": {
+        "dataSource": "YY1_RGP_SERVICE_LOCATION_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "zicds_BTP_9003_P01": {
+        "dataSource": "zicds_BTP_9003_P01",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.ibs.rgpnrgpdispatch.view",
+        "async": true,
+        "viewPath": "com.ibs.rgpnrgpdispatch.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "name": "View1"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.ibs.rgpnrgpdispatch.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "com.ibs.rgpnrgpinitiator",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.3",
+      "toolsId": "26bb5d30-0bf7-4c1d-9bc9-1317b84cd9f9"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "RGP_NRGP_Initiator-display": {
+          "semanticObject": "RGP_NRGP_Initiator",
+          "action": "display",
+          "title": "{{RGP_NRGP_Initiator-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
+    "dataSources": {
+      "GatePassService": {
+        "uri": "model/GatePassDetails.json",
+        "type": "JSON"
+      },
+      "zicds_BTP_9003_P01": {
+        "uri": "/sap/opu/odata4/sap/zisb_btp_9003_v4/srvd/sap/zisrvd_btp_9003/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      },
+      "YY1_RGPVENDOR_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_RGPVENDOR_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_RGPVENDOR_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_RGP_PLANT_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_RGP_PLANT_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_RGP_PLANT_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_RGP_PURCHASE_GROUP_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_RGP_PURCHASE_GROUP_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_RGP_PURCHASE_GROUP_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_RGP_SERVICE_LOCATION_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_RGP_SERVICE_LOCATION_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_RGP_SERVICE_LOCATION_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.138.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ibs.rgpnrgpinitiator.i18n.i18n"
+        }
+      },
+      "GatePassModel": {
+        "dataSource": "GatePassService",
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "zicds_BTP_9003_P01": {
+        "dataSource": "zicds_BTP_9003_P01",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "YY1_RGPVENDOR_CDS": {
+        "dataSource": "YY1_RGPVENDOR_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_RGP_PLANT_CDS": {
+        "dataSource": "YY1_RGP_PLANT_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_RGP_PURCHASE_GROUP_CDS": {
+        "dataSource": "YY1_RGP_PURCHASE_GROUP_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_RGP_SERVICE_LOCATION_CDS": {
+        "dataSource": "YY1_RGP_SERVICE_LOCATION_CDS",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.ibs.rgpnrgpinitiator.view",
+        "async": true,
+        "viewPath": "com.ibs.rgpnrgpinitiator.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMasterPage",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMasterPage"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMasterPage": {
+          "id": "MasterPage",
+          "name": "MasterPage"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.ibs.rgpnrgpinitiator.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "rgp_nrgp_process"
+  }
+}

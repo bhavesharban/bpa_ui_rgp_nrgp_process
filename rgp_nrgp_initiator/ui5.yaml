@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: com.ibs.rgpnrgpinitiator
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - url: https://my417405-api.s4hana.cloud.sap
+            authenticationType: BasicAuthentication
+            destination: VENDOR_S4C
+            path: /sap
+          - url: https://my417405-api.s4hana.cloud.sap
+            authenticationType: BasicAuthentication
+            destination: VENDOR_S4C
+            path: /sap/opu/odata4/sap/zisb_btp_9003_v4/srvd/sap/zisrvd_btp_9003/0001/
+          - url: https://my417405-api.s4hana.cloud.sap
+            authenticationType: BasicAuthentication
+            destination: VENDOR_S4C
+            path: /sap/opu/odata/sap/YY1_RGPVENDOR_CDS/
+          - url: https://my417405-api.s4hana.cloud.sap
+            authenticationType: BasicAuthentication
+            destination: VENDOR_S4C
+            path: /sap/opu/odata/sap/YY1_RGP_PLANT_CDS/
+          - url: https://my417405-api.s4hana.cloud.sap
+            authenticationType: BasicAuthentication
+            destination: VENDOR_S4C
+            path: /sap/opu/odata/sap/YY1_RGP_PURCHASE_GROUP_CDS/
+          - url: https://my417405-api.s4hana.cloud.sap
+            authenticationType: BasicAuthentication
+            destination: VENDOR_S4C
+            path: /sap/opu/odata/sap/YY1_RGP_SERVICE_LOCATION_CDS/
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
